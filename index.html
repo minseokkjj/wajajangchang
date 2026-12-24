@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>와자장창!</title>
+<meta name="claude:search" content="3D 로우폴리 도시 파괴 게임. 야근하고 아침에 퇴근하는 길에 화가 나서 세상을 부순다는 스토리 모드(9장). 시작 화면에서 나라를 고르고, 한 나라를 박살내면 그 나라 보스(재개발 조합장 포크레인, 뽑기 기계, 훠궈 전차, 도넛 몬스터 트럭 등 아홉)가 나오고, 잡으면 만세를 부르고 다음 나라로 넘어간다: 한국, 일본, 중국, 미국, 베트남, 태국, 영국, 프랑스, 이집트. 도심과 궁·절·신사·성·신전 같은 전통 구역에서 망치, 폭탄, 화염방사기, 로켓, 냉동 광선, 블랙홀 폭탄, 공습, 자동차로 건물과 소품을 부수고, 건물 안에 들어가 가구와 기둥을 부숴 무너뜨린다. 불도저, 포크레인, 쇠공 크레인 같은 중장비와 빼앗은 탱크·지프도 몰 수 있다. 부수다 보면 수배 게이지가 차서 군대, 특수부대, 탱크, 공격 헬기가 차례로 출동하고, 싸우면 경험치로 레벨이 오르며 다섯 레벨마다 돌진, 충격파, 총알 튕겨내기, 분노 스킬이 열린다. 도망쳐 따돌릴 수도 있다. 밤낮이 바뀌고 비, 눈, 모래바람이 분다. 닉네임으로 진행이 저장되고, 번 돈으로 상점에서 장비를 강화한다. 매주 나라가 바뀌는 3분 타임어택(모두 같은 장비)과 주간 순위표, 업적 28개, 나라별 철거 수첩 도장, 이름 옆에 붙는 칭호가 있다. 순위표에 누적 피해액, 레벨, 최고 수배 단계, 칭호가 나온다. 오른쪽 위 미니맵(이웃 나라 방향 표시), 빠른 배경 음악(약 176 BPM, 그 자리에서 합성)이 있다.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#1b1626">
+<meta name="description" content="야근하고 퇴근하는 길, 너무 화가 나서 세상을 부순다. 설치 없이 브라우저에서 바로 하는 무료 3D 도시 철거 게임. 망치, 폭탄, 탱크로 아홉 나라를 박살내자.">
+<link rel="canonical" href="https://minseokkjj.github.io/wajajangchang/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="와자장창!">
+<meta property="og:title" content="와자장창! · 스트레스 해소용 도시 철거 게임">
+<meta property="og:description" content="야근하고 퇴근하는 길, 너무 화가 나서 세상을 부순다. 설치 없이 바로 하는 무료 3D 게임.">
+<meta property="og:url" content="https://minseokkjj.github.io/wajajangchang/">
+<meta property="og:image" content="https://minseokkjj.github.io/wajajangchang/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="와자장창! · 스트레스 해소용 도시 철거 게임">
+<meta name="twitter:description" content="야근하고 퇴근하는 길, 너무 화가 나서 세상을 부순다. 설치 없이 바로 하는 무료 3D 게임.">
+<meta name="twitter:image" content="https://minseokkjj.github.io/wajajangchang/og.jpg">
+<link rel="icon" type="image/png" sizes="32x32" href="./icons/icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/icon-180.png">
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="와자장창!">
+<link rel="stylesheet" href="./style.css">
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }</script>
+</head>
+<body>
+<main id="game">
+  <canvas id="view" tabindex="0" aria-label="게임 화면"></canvas>
+
+  <div id="hud" hidden>
+    <div class="topleft">
+      <div class="panel score" aria-live="off">
+        <div class="label">지갑 <span id="who" class="who"></span><span class="lv" aria-label="레벨">Lv <b id="lv">1</b><i><u id="xpFill"></u></i></span></div>
+        <div id="whoTitle" class="wtitle" hidden></div>
+        <div id="money" class="money">₩0</div>
+        <div class="sum">누적 피해액 <b id="total">₩0</b></div>
+        <div id="wanted" class="wanted" hidden>
+          <div id="wRow" class="wrow"><b id="wStars"></b><span id="wName">수배</span><i><u id="wFill"></u></i></div>
+          <div id="hpRow" class="hprow"><span>체력</span><i><u id="hpFill"></u></i></div>
+        </div>
+        <div id="bossRow" class="bossrow" hidden><b id="bossName"></b><i><u id="bossFill"></u></i></div>
+        <div class="hood"><b id="hoodName">한국</b> <span id="hoodSub">야근동</span> <span id="pct" class="pct">0%</span></div>
+        <div class="bar"><i id="pctFill"></i></div>
+        <button id="quest" class="quest" type="button" aria-label="스토리 임무. 누르면 다시 알려 준다"><b id="qCh"></b><span id="qText"></span><i><u id="qFill"></u></i><em id="qNum"></em></button>
+      </div>
+      <div id="combo" class="combo" aria-hidden="true"><b id="comboN">0</b><span>연쇄</span><i id="comboX">×1.0</i></div>
+    </div>
+
+    <div class="topright">
+      <canvas id="mini" class="mini" width="150" height="150" aria-label="미니맵: 가운데가 나, 위쪽이 보는 방향"></canvas>
+      <div class="row">
+        <button id="btnShop" class="chip shopchip" type="button"><kbd>B</kbd>상점</button>
+        <button id="btnFeats" class="chip featchip" type="button"><kbd>T</kbd>기록</button>
+        <button id="btnView" class="chip viewchip" type="button">시점</button>
+        <button id="btnHelp" class="chip" type="button">조작법</button>
+        <button id="btnMute" class="chip" type="button" aria-pressed="false">소리</button>
+      </div>
+    </div>
+
+    <div id="help" class="panel help" hidden>
+      <p><kbd>WASD</kbd> 이동 · 운전 (누른 쪽으로 꺾고 시점이 바로 등 뒤로 따라온다) &nbsp; <kbd>Space</kbd> 점프 (차에서는 누른 채 돌면 드리프트)</p>
+      <p><kbd>마우스 왼쪽</kbd> <kbd>J</kbd> 도구 쓰기 &nbsp; 마우스 끌기: 시점 &nbsp; <kbd>V</kbd> · 휠: 시점 거리</p>
+      <p><kbd>1</kbd> 망치 <kbd>2</kbd> 폭탄 <kbd>3</kbd> 화염방사기 <kbd>4</kbd> 로켓 <kbd>5</kbd> 냉동 <kbd>6</kbd> 블랙홀 (4~6은 상점) <kbd>Q</kbd> 도구 바꾸기</p>
+      <p><kbd>E</kbd> 탈것 타기 · 내리기, 건물 들어가기 · 나가기 &nbsp; <kbd>R</kbd> 공습 &nbsp; <kbd>B</kbd> 상점 &nbsp; <kbd>T</kbd> 기록 (업적 · 수첩 · 칭호) &nbsp; <kbd>M</kbd> 소리 (전부 → 음악만 끔 → 전부 끔)</p>
+      <p>군대 탈것은 <kbd>E</kbd>로 빼앗아 탄다. <b>탱크는 포</b>, 지프·장갑차는 기관총이 <kbd>J</kbd> · <kbd>마우스 왼쪽</kbd>으로 나간다.</p>
+      <p>오른쪽 위 <b>미니맵</b>: 위쪽이 보는 방향. 노랑은 명소, 빨강은 군대와 보스, 테두리 글자는 붙어 있는 나라가 있는 쪽.</p>
+      <p>망치 연타 3번째는 <b>내려찍기</b>, 뛰어올라 휘두르면 <b>공중 내려찍기</b>. 연달아 부수면 보상 배율.</p>
+      <p>노란 화살표가 뜬 문으로 <b>건물 안</b>에 들어간다. 기둥을 다 부수면 건물이 통째로 무너진다. 드론은 뛰어올라 쳐야 닿는다.</p>
+      <p>부수다 보면 <b>수배</b> 게이지가 차고 군대가 온다. 날려 보내면 경험치, 다 날리면 더 센 부대. 안 보이는 데서 버티면 따돌린다. 체력이 바닥나면 기절한다.</p>
+      <p>빼앗은 <b>탱크</b>는 공격 키로 포를, 지프·장갑차는 기관총을 쏜다. 길가의 노란 <b>불도저 · 포크레인 · 크레인</b>도 탈 수 있다. 4차부터 뜨는 헬기는 머리 위로 올 때 뛰어올라 치거나 터지는 걸로 떨군다.</p>
+      <p><b>스킬</b> (레벨 5마다): <kbd>Shift</kbd> 돌진 박치기(5) · 착지 충격파(10) · 총알 튕겨내기(15) · <kbd>G</kbd> 분노(20). 상점: <kbd>5</kbd> 냉동 광선, <kbd>6</kbd> 블랙홀 폭탄, 제트팩(점프 누르고 있기).</p>
+      <p>한 나라를 <b>박살</b>(왼쪽 위 게이지 100%)내면 그 나라 <b>보스</b>가 나온다. 빨간 길(돌진)은 옆으로, 바닥 충격파는 뛰어서, 총알은 망치로 튕겨서 피한다. 잡으면 다음 나라로 넘어간다. 밤이 되면 간판과 창에 불이 들어오고, 나라마다 비·눈·모래바람이 분다.</p>
+    </div>
+
+    <div id="taBar" class="tabar" hidden><span>타임어택</span><b id="taClock">3:00</b><em id="taNow">₩0</em><button id="taQuit" class="chip" type="button">그만</button></div>
+
+    <div id="event" class="event" role="status"><b id="evName"></b><span id="evDesc"></span><i><u id="evFill"></u></i></div>
+
+    <div id="toast" class="toast" role="status"><b id="toastTitle"></b><span id="toastSub"></span></div>
+
+    <div id="rigBar" class="rigbar" hidden><b id="rigName"></b><span><kbd>J</kbd> <kbd>마우스 왼쪽</kbd> <em id="rigDo">발사</em></span><i><u id="rigFill"></u></i></div>
+    <div class="tools" role="group" aria-label="도구">
+      <button type="button" data-tool="0" aria-pressed="true"><kbd>1</kbd>망치</button>
+      <button type="button" data-tool="1" aria-pressed="false"><kbd>2</kbd>폭탄</button>
+      <button type="button" data-tool="2" aria-pressed="false"><kbd>3</kbd>화염</button>
+      <button type="button" data-tool="3" id="toolRocket" aria-pressed="false" hidden><kbd>4</kbd>로켓</button>
+      <button type="button" data-tool="4" id="toolFreeze" aria-pressed="false" hidden><kbd>5</kbd>냉동</button>
+      <button type="button" data-tool="5" id="toolHole" aria-pressed="false" hidden><kbd>6</kbd>블랙홀</button>
+      <div id="airKey" class="air"><kbd>R</kbd>공습<i id="airFill"></i></div>
+      <div id="skDash" class="air sk" hidden><kbd>Shift</kbd>돌진<i id="dashFill"></i></div>
+      <div id="skRage" class="air sk rage" hidden><kbd>G</kbd>분노<i id="rageFill"></i></div>
+      <div id="keyEnter" class="air enter" hidden>E 타기</div>
+    </div>
+
+    <div class="touch">
+      <div id="joy" class="joy" hidden><i id="knob"></i></div>
+      <button id="btnJump" class="tb jump2" type="button">점프</button>
+      <button id="btnAir" class="tb air2" type="button">공습</button>
+      <button id="btnDash" class="tb dash2" type="button" hidden>돌진</button>
+      <button id="btnRage" class="tb rage2" type="button" hidden>분노<i id="rageFill2"></i></button>
+      <button id="btnEnter" class="tb enter2" type="button" hidden>타기</button>
+      <button id="btnTool" class="tb tool2" type="button">도구</button>
+      <button id="btnAct" class="tb act" type="button" data-t="0" aria-label="도구 쓰기"></button>
+    </div>
+
+    <div id="jet" class="jet" aria-hidden="true" hidden><span>제트팩</span><i><u id="jetFill"></u></i></div>
+    <div id="flash" class="flash" aria-hidden="true"></div>
+    <div id="stage" class="stage" role="status" hidden><b id="stA"></b><span id="stB"></span></div>
+    <div id="hurt" class="hurt" aria-hidden="true"></div>
+    <div id="foe" class="foe" aria-hidden="true" hidden></div>
+    <div id="fade" class="fade" aria-hidden="true"></div>
+    <div class="pops" aria-hidden="true">
+      <span class="bam"></span><span class="bam"></span><span class="bam"></span><span class="bam"></span><span class="bam"></span><span class="bam"></span>
+      <span class="pop"></span><span class="pop"></span><span class="pop"></span><span class="pop"></span><span class="pop"></span><span class="pop"></span><span class="pop"></span>
+      <span class="pop"></span><span class="pop"></span><span class="pop"></span><span class="pop"></span><span class="pop"></span><span class="pop"></span><span class="pop"></span>
+    </div>
+  </div>
+
+  <section id="shop" class="modal" hidden aria-labelledby="shopTitle">
+    <div class="sheet">
+      <header class="sh">
+        <div><h2 id="shopTitle">철거 장비 상점</h2><p id="shopMsg" class="note" role="status"></p></div>
+        <div class="wal"><span>지갑</span><b id="shopWallet">₩0</b></div>
+        <button id="shopClose" class="chip" type="button">닫기 <kbd>B</kbd></button>
+      </header>
+      <ul id="shopList" class="items"></ul>
+    </div>
+  </section>
+
+  <section id="feats" class="modal" hidden aria-labelledby="featTitle">
+    <div class="sheet">
+      <header class="sh">
+        <div><h2 id="featTitle">철거 기록</h2><p id="featSum" class="note" role="status"></p></div>
+        <button id="featClose" class="chip" type="button">닫기 <kbd>T</kbd></button>
+      </header>
+      <div id="featTabs" class="tabs" role="group" aria-label="기록 종류"><button type="button" data-tab="0" aria-pressed="true">업적</button><button type="button" data-tab="1" aria-pressed="false">철거 수첩</button><button type="button" data-tab="2" aria-pressed="false">칭호</button></div>
+      <div id="featBody" class="featbody"></div>
+    </div>
+  </section>
+
+  <section id="taEnd" class="modal" hidden aria-labelledby="taTitle">
+    <div class="sheet small taend">
+      <h2 id="taTitle">3분 끝!</h2>
+      <p id="taScore" class="tascore" role="status"></p>
+      <p id="taNote" class="note"></p>
+      <div id="taRank" class="rank"><h2>이번 주 타임어택</h2><ol id="taList"></ol></div>
+      <div class="btns"><button id="taOut" class="chip" type="button">나가기</button><button id="taAgain" class="go danger" type="button">한 판 더</button></div>
+    </div>
+  </section>
+
+  <section id="story" class="modal story" hidden aria-labelledby="storyCh">
+    <div class="sheet small">
+      <h2 id="storyCh">프롤로그</h2>
+      <p id="storyText" class="lead" role="status"></p>
+      <div class="btns"><button id="storySkip" class="chip" type="button">건너뛰기</button><button id="storyNext" class="go danger" type="button">다음</button></div>
+    </div>
+  </section>
+
+  <section id="start" class="start">
+    <div class="card">
+      <p class="eyebrow">스트레스 해소용 도시 철거 게임</p>
+      <h1>와자장창!</h1>
+      <p class="lead">야근하고 아침에 퇴근하는 길. 너무 화가 나서 세상을 부순다. 한 나라를 박살내면 다음 나라로 넘어간다. 다치는 사람은 없다. 행인은 도망가고, 건물만 죽는다.</p>
+      <ul class="keys">
+        <li><b>WASD</b> 이동 · <b>Space</b> 점프 · <b>마우스 왼쪽</b> 부수기 · <b>E</b> 타기·들어가기 · <b>B</b> 상점</li>
+        <li>휴대폰은 화면 버튼. 나머지는 게임 안 오른쪽 위 <b>조작법</b>에 있다</li>
+      </ul>
+      <p id="loadMsg" class="loading">불러오는 중…</p>
+
+      <div id="landPick" class="landpick" hidden>
+        <h2 id="landTitle">어느 나라부터 부술까</h2>
+        <ul id="landList" class="landlist" aria-labelledby="landTitle"></ul>
+        <div id="landWay" class="landway" role="group" aria-label="내릴 곳"><button type="button" data-h="0" aria-pressed="true">도심</button><button type="button" data-h="1" aria-pressed="false">전통 구역</button></div>
+        <p id="landMsg" class="note" role="status"></p>
+      </div>
+
+      <form id="signup" class="signup" hidden>
+        <label for="nick">철거 면허에 적을 이름</label>
+        <input id="nick" name="nick" type="text" maxlength="10" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="예: 야근파괴왕" required>
+        <p id="nickErr" class="err" role="alert" hidden>이름을 한 글자 이상 적어 달라.</p>
+        <button id="btnJoin" class="go" type="submit">면허 받고 철거 시작</button>
+        <p id="joinNote" class="note">비밀번호는 없다. 이름과 진행은 이 브라우저에만 저장된다.</p>
+      </form>
+      <div id="resume" hidden>
+        <p class="who2"><b id="whoNick"></b><span id="whoStat"></span></p>
+        <button id="btnStart" class="go" type="button">이어서 철거</button>
+        <button id="btnTA" class="go alt" type="button">3분 타임어택</button>
+        <p id="taInfo" class="note tainfo"></p>
+        <button id="btnReset" class="link" type="button">처음부터 새로 시작</button>
+      </div>
+      <p id="saveState" class="note" role="status"></p>
+      <div id="rank" class="rank" hidden><h2>명예의 철거반</h2><ol id="rankList"></ol></div>
+      <div id="week" class="rank" hidden><h2>이번 주 타임어택</h2><ol id="weekList"></ol></div>
+    </div>
+  </section>
+
+  <section id="confirm" class="modal" hidden aria-labelledby="cfTitle">
+    <div class="sheet small">
+      <h2 id="cfTitle">처음부터 새로 시작할까</h2>
+      <p class="lead">지갑, 강화한 장비, 누적 피해액, 재개발 차수, 스토리 진행이 전부 지워진다. 이름은 그대로 둔다. 되돌릴 수 없다.</p>
+      <div class="btns"><button id="cfNo" class="chip" type="button">그만둔다</button><button id="cfYes" class="go danger" type="button">전부 지우고 새로</button></div>
+    </div>
+  </section>
+</main>
+<script>
+// 엔진(three.js)이나 게임 코드를 못 받으면 "불러오는 중"에서 멈추지 않고 이유를 알린다.
+addEventListener('error', e => { if (e.target && e.target.tagName === 'SCRIPT') { const m = document.getElementById('loadMsg'); if (m) m.textContent = '게임 엔진을 불러오지 못했다. 네트워크를 확인하고 새로고침해 달라.'; } }, true);
+</script>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
